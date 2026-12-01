@@ -38,6 +38,8 @@ in
       in {
         home.packages = [
           cc-pkgs.claude-code
+          pkgs.waypipe
+          pkgs.weston
           pkgs.gcc
           pkgs.cmake
           pkgs.libtool
