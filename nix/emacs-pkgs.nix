@@ -13,6 +13,9 @@
   ];
 
   emacs-git = upstream.emacs-git.overrideAttrs (old: {
+    src = old.src.overrideAttrs (_: {
+      url = "github:emacs-mirror/emacs";
+    });
     patches =
       builtins.filter
       (patch: !(builtins.elem (patch.name or patch) alreadyOnMaster))
