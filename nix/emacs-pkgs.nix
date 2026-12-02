@@ -14,7 +14,7 @@
 
   emacs-git = upstream.emacs-git.overrideAttrs (old: {
     src = old.src.overrideAttrs (_: {
-      url = "github:emacs-mirror/emacs";
+      url = "https://github.com/emacs-mirror/emacs.git";
     });
     patches =
       builtins.filter
