@@ -77,6 +77,9 @@ in {
         root = "/srv/srv2";
         locations = add_request_id {
           "/" = {};
+          "/~edwlan/" = {
+            root = "/home/edwlan/public_html/";
+          };
           "/hub/" = {
             proxyPass = "http://127.0.0.1:5000/";
 
