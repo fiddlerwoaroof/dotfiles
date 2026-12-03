@@ -22,6 +22,9 @@ in {
     recommendedProxySettings = true;
     recommendedTlsSettings = true;
     appendHttpConfig = ''
+      # Override recommendedTlsSettings' groups: keep the PQ hybrid, drop the
+      # 256-bit curves (X25519, P-256); P-384 remains for non-PQ clients.
+      ssl_conf_command Groups "X25519MLKEM768:P-384";
       log_format structured_fwoar escape=json
       			    '{"remote_addr": "$remote_addr", "remote_user": "$remote_user", "local_time": "$time_local", '
                                   '"request": "$request", "status": "$status", "sent": "$body_bytes_sent", '
@@ -103,6 +106,7 @@ in {
   security.acme = {
     defaults.email = "el-github@elangley.org";
     acceptTerms = true;
+    defaults.keyType = "ec384";
   };
   systemd.services.nginx.serviceConfig.ProtectHome = "read-only";
 }
