@@ -34,21 +34,22 @@ in
           secrets.nginx_local_key.path = "${config.home.homeDirectory}/nginx-conf/ca-key.pem";
         };
         home.packages = [
-          nix-editor-pkgs.default
-          pkgs.protobuf
-          pkgs.cmake
-          pkgs.nasm
-          pkgs.ninja
-          pkgs.autoconf
-          pkgs.automake
-          pkgs.autoconf-archive
-          pkgs.openjdk8
-          pkgs.cachix
-          pkgs.libpq
-          pkgs.libpg_query
-          #pkgs.c2ffi
-          pkgs.nginx
           pkgs.aria2
+          pkgs.autoconf
+          pkgs.autoconf-archive
+          pkgs.automake
+          #pkgs.c2ffi
+          pkgs.cachix
+          pkgs.cmake
+          pkgs.libpg_query
+          pkgs.libpq
+          pkgs.nasm
+          nix-editor-pkgs.default
+          pkgs.nginx
+          pkgs.ninja
+          pkgs.openjdk8
+          pkgs.openssh
+          pkgs.protobuf
         ];
         # You can update Home Manager without changing this value. See
         # the Home Manager release notes for a list of state version
