@@ -27,8 +27,8 @@
     postPatch =
       (old.postPatch or "")
       + ''
-        substituteInPlace lisp/ffap.el \
-          --replace-fail '(not (zerop (ignore-errors' '(not (eql 0 (ignore-errors'
+        #substituteInPlace lisp/ffap.el \
+        #  --replace-fail '(not (zerop (ignore-errors' '(not (eql 0 (ignore-errors'
       '';
     # keep emacs-git.pkgs building against the patched emacs
     passthru =
