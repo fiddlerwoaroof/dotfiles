@@ -14,7 +14,9 @@
 
   boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
   boot.initrd.kernelModules = [];
-  boot.extraModulePackages = [config.boot.kernelPackages.it87];
+  boot.extraModulePackages = [
+    (lib.hiPrio config.boot.kernelPackages.it87)
+  ];
   boot.kernelModules = ["kvm-amd" "it87"];
   boot.extraModprobeConfig = "options it87 ignore_resource_conflict=1";
 
