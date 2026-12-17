@@ -2,6 +2,7 @@
   alejandra-pkgs,
   fwoar-pkgs,
   pkgs,
+  pkgs-unstable,
   system,
   ...
 }: {
@@ -25,7 +26,7 @@
     pkgs.exiftool
     pkgs.gawk
     pkgs.gnumake
-    pkgs.gnuplot
+    pkgs-unstable.gnuplot
     pkgs.graphviz
     pkgs.groff
     pkgs.htop

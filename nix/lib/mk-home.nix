@@ -6,6 +6,7 @@
   emacs-community,
   home-manager,
   nixpkgs,
+  nixpkgs-master,
   sops-nix,
   ...
 }: {
@@ -54,6 +55,7 @@ in
         fwoar-pkgs = self.packages.${system};
         emacs-pkgs = import ../emacs-pkgs.nix {inherit emacs-community system;};
         alejandra-pkgs = alejandra.packages.${system};
+        pkgs-unstable = nixpkgs-master.legacyPackages.${system};
       }
       // extraSpecialArgs;
   }
