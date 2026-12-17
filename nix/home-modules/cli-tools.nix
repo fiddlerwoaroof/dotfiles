@@ -1,10 +1,14 @@
-{pkgs, ...}: let
-  openssl = pkgs.openssl.overrideAttrs (oldAttrs: {meta = oldAttrs.meta // {outputsToInstall = oldAttrs.meta.outputsToInstall or ["out"] ++ ["dev"];};});
-in {
+{
+  pkgs,
+  lib,
+  ...
+}: {
   home = {
     packages =
       [
-        openssl
+        pkgs.openssl.bin
+        pkgs.openssl.out
+        pkgs.openssl.dev
         pkgs.awscli2
         pkgs.cachix
         pkgs.curl
@@ -22,6 +26,9 @@ in {
         pkgs.sqlite.out
         pkgs.visidata
         pkgs.zeromq
+      ]
+      ++ lib.optionals (builtins.trace pkgs.stdenv.hostPlatform.isDarwin pkgs.stdenv.hostPlatform.isDarwin) [
+        pkgs.age
       ]
       ++ (with pkgs; [
         ccl
