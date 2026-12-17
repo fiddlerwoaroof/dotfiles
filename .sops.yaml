@@ -7,23 +7,23 @@ keys:
   - &edwlan_titan age19jjgfza0p4902c04meaaa9upk8ez8x2vnxqxvp005hwmp872neyqzsthwc
   - &hostkey_titan age1rqzmdt6jgxqxutfc2de576eatk58f8tvf8t6h0rgpgh647t974fsrvmlaa
   - &server_titan age1j0qf0gjcynpn060jrakz6s3rdjjdscqd6z83jakp09x4cjgqfsgqn2vhtt
-  - &admin_edwlan_ouranos age1nt7zu7rujmrvmc9t2pwdnqe4wyfzuq2pq0fu04ucjrsnydchku6s8jaw7d
+  - &admin_edwlan_ouranos_pq age1pq1lrmqk6wx48sz3y0vjk44ycps3rr3h0qp9klcepst9px987mfe86yvghjwpw3w2j2kk2ne4rz9vzyrwh35038w0cwqx6yevgly02j8de8rqjsc4exgk4kauug0vszekv8086nz2wnhwd7hsgvq8pye8p4gtx2jr3ysk486545362htyvq95cmjua8vy75cp4rze5fldqvn5etg0ejs93g9xyl6v4hrx34c8dpslg9l2fcxf9rcq9x35v9ws0kjfjn7qc0d99u304ccq4jctf65ln5gd7r3g2r5hygtfxp3zqcxttvg43jt2tnhjnvj53v3jdc5wy3q3xhef6uqljqq8qqc2nuze9my3wy957rzgzaqsk40z4yk4ag3rq56qflskqzx682yezu8d6c6jxwj4pu34mn7xfh0wy0qt03m96jlwemqe2rd09efa242hpgknx99cvrn562gfyh9kqmd238k5ct06svkwd9s508we67cj6kj3g959dnawuzdn6pryfk5k70gscn9z3snmugr4ugkyn0sw99cusy9ju5duzqfv2298kus692ez70yux8trj4l3u62kzcxypt6une6z6udctmdll247l03q3hsz39e8raw3dukzyv5cv9wzah2aly38pk9c68qrqyckf3n2m0y57r8ffmxfd42pmmkz5p3t8rtstucaq602ahd4d299w25cc39pap7vyhv5jtsshht0hh2dtkju7dl6e99mzneh9tyje54qh4h3wgtjq3kjfg5d0rw3n2nfquygr6qgt80rtcgutmeyq83pryvckvsgutjxm5fzmxezwhwez47z6grydwp06ywllz5fyg92hzev0954fes4s8wucgn2x5jyfkycealq9xcp2ty87u0mugp25klwxcd297mrrfyjk9dnhjgvz5zkf60tzmht3eww0uka5z086ffdpghq4h6vpvdzzpje7p8p5lrzsatkgz7tffvaag80wwslewn0zzzyr43vqujyd8zpemwsywdzucuqv8503clpyj5calcnh6ujg76uulvsmt2ynujyr42j4gkkap3cqz2twqjuxk0ksfyqnatz2lsq34tz4pgz89t8rpzeltq4vzhyg98wjvjx46hnzzkau33dmqkqvvztqnk8jm4ecqwyvwtqdpwznl6u5n05v9vnrlxj2aey63ss3uyvuhkzsc4wyvvnn5gplerwptzhmekt95x4a7hy4cxkypt6ef5xe6prgpkwe79n469xlys9tqm06xs6kqt8sh0dzf6x3fgdp9dh6cdy9n2rr9gfqy8zd5pxe2khx29jun5ckvhwq33ql78kmv8atxuchqhpu5jnjsdjg4j6qrhnr4tlh386e7drmn6vrtykmgtzuk2d3ukumpjq5asxex6g9reycswqgu0kcn38fr2w0h0crpsq4xqw8hs7j7hp6ts96ht3v627qswd2crwhc28uuz3qwp4vwcmg5r9r2hrp0z9z8efptwcq4v5pr7jag4qq5x5sqrful0sjwvdcpyey39dulj6p6mq6swumm0g3eaf5u5lxgqx4akap80scterzksgpk87r5935stzhgf9tmt9gkju9u9rzrgkjhvgrqaa9gxx2q9agmzrdz2c6pwce6d330ygnzpte5rlpt5rn4n8pewcxr9pn9ctxcq9y3fwgk0w2739thqxzfth9rv4q8nple2jqtugxrvgt6ape2rwn7xzh8we2e564f2dd2ea99dwlu2uyksfz2acpc3xjt5c4v8j4awgncsp67heq2rk4zunfm54kd40ggk6njv2nfjvd8dfa547pynr32lveqjpwdw3vwew8arctujawrcqyzq74xrg6m2y3jy8qlru005u9hw89ewesanf8mhhlejrsp46sgx8fxm00cgvzqz6e6t07laj0jx0962vfwx65h
 creation_rules:
   - path_regex: secrets/titan/[^/]+\.(ya?ml|json|env|ini)$
     key_groups:
       - age:
         - *server_titan
         - *edwlan_titan
-        - *admin_edwlan_ouranos
+        - *admin_edwlan_ouranos_pq
         - *hostkey_titan
   - path_regex: secrets/srv2/[^/]+\.(ya?ml|json|env|ini)$
     key_groups:
       - age:
         - *server_srv2
         - *edwlan_titan
-        - *admin_edwlan_ouranos
+        - *admin_edwlan_ouranos_pq
   - path_regex: secrets/ouranos/(.*/)?[^/]+\.(yml|yaml|json|env|ini)$
     key_groups:
       - age:
         - *edwlan_titan
-        - *admin_edwlan_ouranos
+        - *admin_edwlan_ouranos_pq

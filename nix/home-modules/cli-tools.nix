@@ -1,25 +1,23 @@
-{
-  pkgs,
-  lib,
-  ...
-}: {
+{pkgs, ...}: let
+  lib = pkgs.lib;
+  hp = pkgs.stdenv.hostPlatform;
+in {
   home = {
     packages =
       [
-        pkgs.openssl.bin
-        pkgs.openssl.out
-        pkgs.openssl.dev
         pkgs.awscli2
         pkgs.cachix
         pkgs.curl
         pkgs.cvs
         pkgs.direnv
-        pkgs.glibcLocales
         pkgs.gron
         pkgs.libssh2
         pkgs.lorri
         pkgs.ncdu
         pkgs.nix
+        pkgs.openssl.bin
+        pkgs.openssl.dev
+        pkgs.openssl.out
         pkgs.pass
         pkgs.sqlite
         pkgs.sqlite.dev
@@ -27,14 +25,18 @@
         pkgs.visidata
         pkgs.zeromq
       ]
-      ++ lib.optionals (builtins.trace pkgs.stdenv.hostPlatform.isDarwin pkgs.stdenv.hostPlatform.isDarwin) [
+      ++ lib.optionals hp.isDarwin [
         pkgs.age
+      ]
+      ++ lib.optionals hp.isLinux [
+        pkgs.cmucl_binary
+        pkgs.glibcLocales
       ]
       ++ (with pkgs; [
         ccl
         ecl
         #gcl
-        cmucl_binary
+        #cmucl_binary
         nixpkgs-fmt
       ]);
   };

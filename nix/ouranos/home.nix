@@ -15,6 +15,7 @@ in
       self.homeManagerModules.mac-apps
       self.homeManagerModules.direnv
       self.homeManagerModules.tmux
+      self.homeManagerModules.cli-tools
       ./info.nix
       ./email.nix
       ({
