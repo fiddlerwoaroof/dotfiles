@@ -154,7 +154,8 @@ nixpkgs.lib.nixosSystem {
     sops-nix.nixosModules.sops
     {
       sops.defaultSopsFile = ../../secrets/titan/main.yaml;
-      sops.age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
+      sops.age.keyFile = "/var/lib/age/host.txt";
+      #sops.age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
     }
     {
       services.harmonia = {
