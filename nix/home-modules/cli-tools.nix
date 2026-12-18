@@ -5,6 +5,7 @@ in {
   home = {
     packages =
       [
+        pkgs.age
         pkgs.awscli2
         pkgs.cachix
         pkgs.curl
@@ -26,7 +27,6 @@ in {
         pkgs.zeromq
       ]
       ++ lib.optionals hp.isDarwin [
-        pkgs.age
       ]
       ++ lib.optionals hp.isLinux [
         pkgs.cmucl_binary
